@@ -83,8 +83,8 @@ h1 em, h2 em { color: var(--accent); font-weight: inherit; }
 .brand { display: inline-block; width: fit-content; padding-block: .35rem; }
 .brand img { height: auto; }
 .navigation { display: flex; align-items: center; gap: clamp(.85rem, 2.35vw, 2.5rem); }
-.navigation a, .footer nav a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: .88rem; font-weight: 750; text-decoration: none; }
-.navigation a:hover, .footer nav a:hover, .navigation [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
+.navigation a, .footer nav:not(.social-links) a { display: inline-flex; min-height: 2.75rem; align-items: center; font-size: .88rem; font-weight: 750; text-decoration: none; }
+.navigation a:hover, .footer nav:not(.social-links) a:hover, .navigation [aria-current] { text-decoration: underline; text-underline-offset: .3em; }
 .nav-cta { justify-self: end; min-height: 2.75rem; }
 .mobile-navigation { display: none; justify-self: end; }
 .mobile-navigation summary { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; border: 1px solid var(--line); padding: .45rem .8rem; border-radius: 100vmax; list-style: none; font-size: .85rem; font-weight: 800; }
@@ -203,21 +203,42 @@ h1 em, h2 em { color: var(--accent); font-weight: inherit; }
 .contact-methods p { margin-top: .45rem; color: var(--muted); }
 .contact-methods .plain-link { display: flex; max-width: 100%; width: fit-content; }
 .contact-methods .email { display: block; overflow-wrap: anywhere; }
-.social-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .9rem; }
-.social-links a {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  gap: .42rem;
-  padding: .38rem .8rem;
-  border: 1px solid var(--social-border, #9e7b8b);
-  border-radius: 100vmax;
-  font-size: .85rem;
-  font-weight: 800;
-  text-decoration: none;
+.social-links {
+  --social-ink: #682f47;
+  --social-border: #9e7b8b;
+  --social-bg: var(--surface);
+  --social-hover-ink: #fffaf7;
+  --social-hover-bg: #682f47;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1rem;
 }
-.social-links a:hover { text-decoration: underline; text-underline-offset: .24em; }
-.opening .social-links { --social-border: #e1d3bd; }
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--social-border);
+  border-radius: 50%;
+  background: var(--social-bg);
+  color: var(--social-ink);
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.social-links a:hover {
+  background: var(--social-hover-bg);
+  color: var(--social-hover-ink);
+  border-color: var(--social-hover-bg);
+}
+.social-links a:focus-visible { outline-color: var(--social-ink); }
+.opening .social-links {
+  --social-ink: #fff8f2;
+  --social-border: #f3e7dcb0;
+  --social-bg: #261b24bc;
+  --social-hover-ink: #682f47;
+  --social-hover-bg: #fff8f2;
+}
 
 .booking { --accent: #f4dce6; --focus: #fff8ed; background: var(--deep); color: #fff8ed; padding-block: clamp(2.8rem, 5.45vw, 5.6rem); }
 .booking-layout { display: grid; grid-template-columns: 1.28fr .72fr; align-items: center; gap: 1.4rem 2rem; }
@@ -230,8 +251,8 @@ h1 em, h2 em { color: var(--accent); font-weight: inherit; }
 .footer .social-links { margin: 0; }
 .footer-top, .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1.25rem; }
 .footer-bottom { margin-top: .6rem; padding-top: .45rem; border-top: 1px solid var(--line); color: var(--muted); }
-.footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
-.footer nav span { margin-left: .35rem; }
+.footer nav:not(.social-links) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
+.footer nav:not(.social-links) span { margin-left: .35rem; }
 
 .flow { position: relative; height: var(--flow-height, clamp(2.8rem, 7vw, 6.9rem)); overflow: hidden; pointer-events: none; background: var(--flow-from, var(--paper)); }
 .flow::after { content: ""; position: absolute; inset: 36% -9% -1px; border-radius: 48% 54% 0 0 / 66% 84% 0 0; background: var(--flow-to); }
