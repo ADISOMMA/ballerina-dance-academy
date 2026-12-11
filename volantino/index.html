@@ -28,6 +28,7 @@
     "url": "https://adisomma.github.io/ballerina-dance-academy/volantino/",
     "image": "https://adisomma.github.io/ballerina-dance-academy/assets/img/sala-volantino-orizzontale.webp",
     "telephone": "+393518854534",
+    "email": "info@ballerinadanceacademy.com",
     "hasMap": "https://www.google.com/maps/dir/?api=1&destination=Via+dell%27Industria+9,+30028+San+Michele+al+Tagliamento+VE",
     "address": {
       "@type": "PostalAddress",
@@ -155,6 +156,17 @@
       white-space: nowrap;
     }
 
+    .email {
+      display: grid;
+      place-items: center;
+      inline-size: fit-content;
+      max-inline-size: 100%;
+      min-block-size: 2.75rem;
+      margin-inline: auto;
+      font-size: .875rem;
+      overflow-wrap: anywhere;
+    }
+
     .icon-link {
       display: grid;
       place-items: center;
@@ -185,7 +197,7 @@
     .location svg { flex: none; }
     .city { white-space: nowrap; }
 
-    .location:hover, .phone:hover {
+    .location:hover, .phone:hover, .email:hover {
       text-decoration: underline;
       text-underline-offset: .21em;
     }
@@ -238,6 +250,8 @@
         </svg>
         +39 351 885 4534
       </a>
+
+      <a class="email" href="mailto:info@ballerinadanceacademy.com">info@ballerinadanceacademy.com</a>
 
       <ul class="social" role="list" aria-label="WhatsApp e social">
         <li>
