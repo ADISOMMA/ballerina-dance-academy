@@ -191,10 +191,12 @@
       padding-block: .2rem;
       color: var(--muted);
       font-size: clamp(.875rem, 2.35vw, 1rem);
+      font-weight: 500;
       line-height: 1.4;
     }
 
     .location svg { flex: none; }
+    .location strong { font-weight: 750; }
     .city { white-space: nowrap; }
 
     .location:hover, .phone:hover, .email:hover {
@@ -240,7 +242,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
           </svg>
-          <span>Via dell’Industria 9, <span class="city">San Michele al Tagliamento (VE)</span></span>
+          <span>Via dell’Industria 9, <span class="city"><strong>San Michele al Tagliamento</strong> (VE)</span></span>
         </a>
       </nav>
 
