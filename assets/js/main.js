@@ -4,10 +4,11 @@ if (menu) {
   const toggle = menu.querySelector("summary");
 
   menu.addEventListener("click", (event) => {
-    const link = event.target.closest("a[href^='#']");
+    const link = event.target.closest("a[href]");
     if (!link) return;
 
     menu.open = false;
+    if (link.pathname !== location.pathname || link.search !== location.search) return;
     const target = document.getElementById(link.hash.slice(1));
     if (target) {
       target.setAttribute("tabindex", "-1");
@@ -28,13 +29,13 @@ if (menu) {
 }
 
 const gallery = document.querySelector("[data-gallery]");
-const dialog = gallery.querySelector("[data-lightbox]");
+const dialog = gallery?.querySelector("[data-lightbox]");
 
-if (typeof dialog.showModal === "function") {
+if (typeof dialog?.showModal === "function") {
   const expanded = dialog.querySelector("img");
 
   gallery.addEventListener("click", (event) => {
-    const link = event.target.closest(".gallery-grid a");
+    const link = event.target.closest(".course-photo");
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
@@ -46,6 +47,40 @@ if (typeof dialog.showModal === "function") {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
+}
+
+const courseIndex = document.querySelector(".course-index");
+
+if (courseIndex) {
+  const links = courseIndex.querySelectorAll("a");
+
+  function indicateCourse() {
+    for (const link of links) {
+      if (link.hash === location.hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  addEventListener("hashchange", indicateCourse);
+  indicateCourse();
+}
+
+const courseRequest = document.querySelector("[data-course-request]");
+
+if (courseRequest) {
+  const courseNames = new Map([
+    ["avviamento", "Avviamento alla danza"],
+    ["modern", "Modern"],
+    ["modern-adulti", "Modern adulti"]
+  ]);
+  const course = courseNames.get(new URLSearchParams(location.search).get("corso"));
+
+  if (course) {
+    courseRequest.textContent = `Richiesta per ${course}`;
+    courseRequest.hidden = false;
+    const subject = encodeURIComponent(`Orari e iscrizioni · ${course}`);
+    document.querySelector("[data-course-email]").href = `mailto:info@ballerinadanceacademy.com?subject=${subject}`;
+  }
 }
 
 function drawTransition(context, width, height, phase, colors) {
