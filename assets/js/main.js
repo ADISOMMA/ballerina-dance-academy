@@ -1,25 +1,24 @@
 const menu = document.querySelector("[data-menu]");
 
 if (menu) {
-  const menuButton = menu.querySelector("summary");
+  const toggle = menu.querySelector("summary");
 
   menu.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
+    const link = event.target.closest("a[href^='#']");
     if (!link) return;
 
     menu.open = false;
-
-    const section = document.getElementById(link.hash.slice(1));
-    if (section) {
-      section.setAttribute("tabindex", "-1");
-      section.focus({ preventScroll: true });
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) {
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
     }
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menu.open) {
       menu.open = false;
-      menuButton.focus();
+      toggle.focus();
     }
   });
 
@@ -28,48 +27,36 @@ if (menu) {
   });
 }
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("revealed");
-        observer.unobserve(entry.target);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (isIntersecting) {
+        target.classList.add("has-entered");
+        reveal.unobserve(target);
       }
     }
-  }, { threshold: 0.13 });
+  }, { threshold: 0.12 });
 
-  document.querySelectorAll("[data-reveal]").forEach((item) => observer.observe(item));
+  document.querySelectorAll("[data-reveal]").forEach((item) => reveal.observe(item));
 }
 
 const gallery = document.querySelector("[data-gallery]");
+const dialog = gallery.querySelector("[data-lightbox]");
 
-if (gallery) {
-  const track = gallery.querySelector("[data-track]");
-  const controls = gallery.querySelector("[data-gallery-controls]");
-  const previous = gallery.querySelector("[data-prev]");
-  const next = gallery.querySelector("[data-next]");
+if (typeof dialog.showModal === "function") {
+  const expanded = dialog.querySelector("img");
 
-  const updateControls = () => {
-    const maximum = track.scrollWidth - track.clientWidth;
-    controls.hidden = maximum <= 1;
-    previous.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft >= maximum - 1;
-  };
+  gallery.addEventListener("click", (event) => {
+    const link = event.target.closest(".gallery-grid a");
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-  const move = (direction) => {
-    const [first, second] = track.children;
-    const step = second.offsetLeft - first.offsetLeft;
-    track.scrollBy({
-      left: direction * step,
-      behavior: reducedMotion.matches ? "instant" : "smooth"
-    });
-  };
+    event.preventDefault();
+    expanded.src = link.href;
+    expanded.alt = link.querySelector("img").alt;
+    dialog.showModal();
+  });
 
-  previous.addEventListener("click", () => move(-1));
-  next.addEventListener("click", () => move(1));
-  track.addEventListener("scroll", updateControls, { passive: true });
-  window.addEventListener("resize", updateControls);
-  updateControls();
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
 }
