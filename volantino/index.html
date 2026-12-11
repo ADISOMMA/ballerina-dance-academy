@@ -186,7 +186,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: .45rem;
       min-block-size: 2.75rem;
       padding-block: .2rem;
       color: var(--muted);
@@ -195,9 +194,14 @@
       line-height: 1.4;
     }
 
-    .location svg { flex: none; }
+    .street, .city { white-space: nowrap; }
+
+    .street svg {
+      margin-inline-end: .3rem;
+      vertical-align: -.2em;
+    }
+
     .location strong { font-weight: 750; }
-    .city { white-space: nowrap; }
 
     .location:hover, .phone:hover, .email:hover {
       text-decoration: underline;
@@ -239,10 +243,12 @@
 
       <nav aria-label="Indicazioni per la sede">
         <a class="location" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+dell%27Industria+9,+30028+San+Michele+al+Tagliamento+VE">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-            <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
-          </svg>
-          <span>Via dell’Industria 9, <span class="city"><strong>San Michele al Tagliamento</strong> (VE)</span></span>
+          <span>
+            <span class="street"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/>
+            </svg>Via dell’Industria 9,</span>
+            <span class="city"><strong>San Michele al Tagliamento</strong> (VE)</span>
+          </span>
         </a>
       </nav>
 
