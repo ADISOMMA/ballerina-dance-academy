@@ -83,7 +83,6 @@
     }
 
     .poster {
-      --veil-width: 52%;
       position: relative;
       isolation: isolate;
       display: grid;
@@ -112,9 +111,7 @@
 
     .poster::before {
       z-index: -1;
-      background:
-        radial-gradient(ellipse var(--veil-width) 67% at 50% 48%, #261921d9 16%, #261921b8 49%, #26192159 77%, #26192100 100%),
-        linear-gradient(180deg, #26192155, #2619212b 30%, #26192135 70%, #261921a6);
+      background: linear-gradient(180deg, #21161d4a, #21161db3 29%, #21161db3 67%, #21161dae);
       content: "";
     }
 
@@ -229,16 +226,6 @@
 
     @media (max-aspect-ratio: 1/1) {
       .photo img { object-position: 57% center; }
-
-      .poster::before {
-        background:
-          radial-gradient(ellipse 118% 59% at 50% 48%, #261921d9 12%, #261921b8 50%, #26192142 79%, #26192100 100%),
-          linear-gradient(180deg, #26192143, #2619211f 32%, #26192128 71%, #261921b5);
-      }
-    }
-
-    @media (orientation: landscape) and (max-width: 43rem) {
-      .poster { --veil-width: 76%; }
     }
 
     @media (orientation: landscape) and (max-height: 28rem) {
