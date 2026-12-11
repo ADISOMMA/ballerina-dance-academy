@@ -51,18 +51,10 @@
       font-display: swap;
     }
 
-    @font-face {
-      font-family: Lora;
-      src: url("../assets/fonts/lora-semibold.woff2") format("woff2");
-      font-weight: 600;
-      font-display: swap;
-    }
-
     :root {
       color-scheme: dark;
       --ink: #fff5ee;
       --muted: #f2dedc;
-      --line: #f2dedc5c;
     }
 
     * { box-sizing: border-box; }
@@ -86,7 +78,6 @@
       position: relative;
       isolation: isolate;
       display: grid;
-      grid-template-rows: 1fr auto;
       justify-items: center;
       min-block-size: 100vh;
       min-block-size: 100svh;
@@ -140,7 +131,7 @@
     .details {
       align-self: center;
       inline-size: min(100%, 36rem);
-      padding-block: clamp(1.5rem, 5svh, 3rem) 1rem;
+      padding-block: clamp(1rem, 3svh, 2rem);
     }
 
     h1 { margin: 0 0 clamp(1rem, 3.5svh, 1.9rem); }
@@ -153,20 +144,14 @@
       margin-inline: auto;
     }
 
-    .tagline {
-      margin: 0 0 clamp(1.1rem, 4.2svh, 2.2rem);
-      color: #f6d8cb;
-      font: italic 600 clamp(1.2rem, 4.8vw, 1.65rem)/1.2 Lora, Georgia, serif;
-      text-wrap: balance;
-    }
-
     .phone {
       display: inline-flex;
       align-items: center;
       gap: .5rem;
       min-block-size: 2.75rem;
       margin-block-start: .35rem;
-      font: 600 clamp(1.4rem, 5.4vw, 1.8rem)/1.1 Lora, Georgia, serif;
+      font-size: clamp(.95rem, 2.8vw, 1.06rem);
+      font-weight: 650;
       white-space: nowrap;
     }
 
@@ -175,12 +160,9 @@
       place-items: center;
       inline-size: 2.75rem;
       block-size: 2.75rem;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: #301d2838;
     }
 
-    .icon-link:hover { background: #27161ec9; }
+    .icon-link:hover { color: #fff; }
 
     .social {
       margin: 0;
@@ -203,7 +185,7 @@
     .location svg { flex: none; }
     .city { white-space: nowrap; }
 
-    .location:hover, .phone:hover, .privacy:hover {
+    .location:hover, .phone:hover {
       text-decoration: underline;
       text-underline-offset: .21em;
     }
@@ -215,15 +197,6 @@
       margin-block-start: .75rem;
     }
 
-    .privacy {
-      display: grid;
-      place-items: center;
-      min-block-size: 2.75rem;
-      padding-inline: .5rem;
-      color: var(--muted);
-      font-size: .75rem;
-    }
-
     @media (orientation: portrait) {
       .photo img { object-position: 57% center; }
 
@@ -233,10 +206,9 @@
     }
 
     @media (orientation: landscape) and (max-height: 28rem) {
-      .details { padding-block: .2rem 0; }
+      .details { padding-block: .65rem; }
       h1 { margin-block-end: .55rem; }
       h1 img { inline-size: min(100%, 17.5rem); }
-      .tagline { margin-block-end: .6rem; font-size: 1.18rem; }
       .social { margin-block-start: .3rem; }
     }
   </style>
@@ -250,7 +222,6 @@
 
     <div class="details">
       <h1><img src="../assets/img/logo-light.svg" alt="Ballerina Dance Academy" width="568" height="180"></h1>
-      <p class="tagline">La danza in tutte le sue forme.</p>
 
       <nav aria-label="Indicazioni per la sede">
         <a class="location" href="https://www.google.com/maps/dir/?api=1&amp;destination=Via+dell%27Industria+9,+30028+San+Michele+al+Tagliamento+VE">
@@ -286,8 +257,6 @@
         </li>
       </ul>
     </div>
-
-    <a class="privacy" href="../privacy/">Privacy e cookie</a>
   </main>
 </body>
 </html>
