@@ -224,8 +224,12 @@
       font-size: .75rem;
     }
 
-    @media (max-aspect-ratio: 1/1) {
+    @media (orientation: portrait) {
       .photo img { object-position: 57% center; }
+
+      .poster::before {
+        background: linear-gradient(180deg, #21161d1e, #21161d66 24%, #21161daf 43%, #21161db3 65%, #21161d80 85%, #21161da6);
+      }
     }
 
     @media (orientation: landscape) and (max-height: 28rem) {
