@@ -194,14 +194,21 @@
       line-height: 1.4;
     }
 
-    .street, .city { white-space: nowrap; }
+    .street, .city { display: inline-block; max-inline-size: 100%; }
 
     .street svg {
-      margin-inline-end: .3rem;
-      vertical-align: -.2em;
+      inline-size: 1em;
+      block-size: 1em;
+      margin-inline-end: .3em;
+      vertical-align: -.16em;
     }
 
+    .location > span { min-inline-size: 0; }
     .location strong { font-weight: 750; }
+
+    @media (max-width: 30rem) {
+      .location { font-size: clamp(.75rem, 3.38vw, .875rem); }
+    }
 
     .location:hover, .phone:hover, .email:hover {
       text-decoration: underline;
