@@ -27,19 +27,6 @@ if (menu) {
   });
 }
 
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-  const reveal = new IntersectionObserver((entries) => {
-    for (const { isIntersecting, target } of entries) {
-      if (isIntersecting) {
-        target.classList.add("has-entered");
-        reveal.unobserve(target);
-      }
-    }
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll("[data-reveal]").forEach((item) => reveal.observe(item));
-}
-
 const gallery = document.querySelector("[data-gallery]");
 const dialog = gallery.querySelector("[data-lightbox]");
 
